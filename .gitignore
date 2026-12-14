@@ -11,3 +11,5 @@ dist/
 *.apk
 *.keystore
 .env
+.toolchain/
+android_webview_backup/

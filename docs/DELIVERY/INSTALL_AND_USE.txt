@@ -1,0 +1,35 @@
+HEM - CÀI ĐẶT VÀ SỬ DỤNG (OFFLINE)
+===================================
+
+Workspace: ~/HEM
+
+CÀI ĐẶT (đã thực hiện 1 lần):
+  cd ~/HEM
+  ./INSTALL.sh
+
+CHẠY ỨNG DỤNG:
+  hem
+  (hoặc: cd ~/HEM && ./run_hem.sh)
+
+MỞ GIAO DIỆN:
+  http://127.0.0.1:8088
+
+ĐĂNG NHẬP MẶC ĐỊNH (chỉ khi DB trống):
+  Tài khoản: admin
+  Mật khẩu:  Admin@123
+  Hệ thống yêu cầu đổi mật khẩu.
+
+DỮ LIỆU:
+  DB: ~/HEM/data/hem.db (SQLite, offline)
+  Sao lưu: menu "Sao lưu" trong app -> tải file .db
+  Phục hồi: dừng app, thay data/hem.db bằng bản sao (giữ backup cũ)
+
+KIỂM THỬ:
+  cd ~/HEM
+  PYTHONPATH=src python3 -m unittest discover -s src/hem/tests -p 'test_*.py'
+
+LƯU Ý QUAN TRỌNG:
+- Đây là ứng dụng HEM chạy local/offline trên Termux (Python+SQLite).
+- CHƯA có APK Android native (.apk) vì toolchain Android/Flutter trên máy chưa đủ.
+  Xem: docs/DELIVERY/APK_BUILD_BLOCKER_REPORT.md
+- D-001..D-010 vẫn OPEN/NEED_USER_CONFIRMATION.
