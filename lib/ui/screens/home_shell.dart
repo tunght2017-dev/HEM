@@ -91,11 +91,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           await widget.appState.repo.changePassword(uid, oldC.text, newC.text);
           final refreshed = await widget.appState.repo.query('SELECT u.*, r.code as role_code, r.name as role_name FROM users u JOIN roles r ON r.id=u.role_id WHERE u.id=?', [uid]);
           widget.appState.setUser(refreshed.first);
-          if (!mounted) return;
+          if (!context.mounted) return;
           if (widget.forced) {
             Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => HomeShell(appState: widget.appState)));
           } else { setState(() { msg='Đổi mật khẩu thành công'; err=false; }); }
-        } catch (e) { setState(() { msg=e.toString(); err=true; }); }
+        } catch (e) {
+          if (!mounted) return;
+          setState(() { msg=e.toString(); err=true; });
+        }
       }, child: const Text('Đổi mật khẩu'))
     ]))))));
   }
