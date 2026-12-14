@@ -19,7 +19,7 @@ def seed_defaults(conn):
         cur.execute("SELECT id FROM roles WHERE code='ADMIN'")
         role_id = cur.fetchone()["id"]
         cur.execute(
-            "INSERT INTO users(username,password_hash,full_name,role_id,is_active,created_at) VALUES(?,?,?,?,1,?)",
+            "INSERT INTO users(username,password_hash,full_name,role_id,is_active,must_change_password,created_at) VALUES(?,?,?,?,1,1,?)",
             ("admin", hash_password("Admin@123"), "Quản trị viên", role_id, now_iso()),
         )
     # default warehouse/category

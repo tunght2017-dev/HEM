@@ -1,0 +1,1147 @@
+{
+  "project": "HEM",
+  "project_full_name": "Human & Equipment Management",
+  "baseline_sources": [
+    "docs/SOURCE_BASELINE/MASTER_SPEC_AND_IMPLEMENTATION_PLAN.md",
+    "docs/SOURCE_BASELINE/Ke_hoach_trien_khai_chi_tiet_Quan_ly_nhan_su_thiet_bi.docx"
+  ],
+  "supplement_version": "1.0",
+  "overall_status": "pre_implementation_review",
+  "current_task": null,
+  "updated_at": null,
+  "note": "Initial status only. No task is PASSED or APPROVED. The 34 existing project docs remain unchanged.",
+  "decisions_open": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006",
+    "D-007",
+    "D-008",
+    "D-009",
+    "D-010"
+  ],
+  "tasks": [
+    {
+      "id": "ENV-001",
+      "title": "Ghi nhận Windows và kiến trúc máy",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-002",
+      "title": "Kiểm tra dung lượng ổ đĩa",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-003",
+      "title": "Kiểm tra Git",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-004",
+      "title": "Kiểm tra VS Code",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-005",
+      "title": "Kiểm tra Flutter và Dart",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-006",
+      "title": "Kiểm tra Android toolchain",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-007",
+      "title": "Kiểm tra Java/JDK",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-008",
+      "title": "Kiểm tra Ollama và Qwen",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-009",
+      "title": "Kiểm tra OpenCode",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ENV-010",
+      "title": "Kiểm tra kết nối OpenCode–Ollama",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "PROJ-001",
+      "title": "Chốt vị trí workspace riêng",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "PROJ-002",
+      "title": "Tạo thư mục gốc và Git",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "PROJ-003",
+      "title": "Tạo Flutter skeleton",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "PROJ-004",
+      "title": "Tạo cấu trúc thư mục chuẩn",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "PROJ-005",
+      "title": "Tạo bộ tài liệu điều khiển ban đầu",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "PROJ-006",
+      "title": "Tạo smoke test đầu tiên",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-001",
+      "title": "Thiết lập theme và design tokens",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-002",
+      "title": "Tạo widget trạng thái dùng chung",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-003",
+      "title": "Tạo dialog xác nhận và thông báo",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-004",
+      "title": "Tạo layout điện thoại",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-005",
+      "title": "Tạo layout máy tính bảng",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-006",
+      "title": "Tạo router",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-007",
+      "title": "Tạo xử lý lỗi chung",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "CORE-008",
+      "title": "Tạo dashboard khung",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-001",
+      "title": "Chốt schema và từ điển dữ liệu",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-002",
+      "title": "Chọn package SQLite và khóa phiên bản",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-003",
+      "title": "Tạo database provider và mở database",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-004",
+      "title": "Tạo migration version 1",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-005",
+      "title": "Tạo migration test và nâng cấp",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-006",
+      "title": "Tạo model và mapper nền tảng",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-007",
+      "title": "Tạo repository base và transaction helper",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DB-008",
+      "title": "Tạo database integrity tests",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUTH-001",
+      "title": "Thiết kế permission matrix",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUTH-002",
+      "title": "Xây dựng dịch vụ băm mật khẩu",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUTH-003",
+      "title": "Tạo auth repository",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUTH-004",
+      "title": "Tạo màn hình đăng nhập",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUTH-005",
+      "title": "Tạo session và logout",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUTH-006",
+      "title": "Thực thi quyền tại use case",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUTH-007",
+      "title": "Quản lý tài khoản và vai trò",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-001",
+      "title": "Tạo personnel repository",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-002",
+      "title": "Tạo validation hồ sơ",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-003",
+      "title": "Tạo màn hình danh sách nhân sự",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-004",
+      "title": "Tạo form thêm/sửa nhân sự",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-005",
+      "title": "Tạo chi tiết hồ sơ",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-006",
+      "title": "Ghi lịch sử thay đổi hồ sơ",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-007",
+      "title": "Điều chuyển nhân sự",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "HR-008",
+      "title": "Xuất danh sách nhân sự có phân quyền",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ORG-001",
+      "title": "Repository đơn vị",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ORG-002",
+      "title": "Màn hình đơn vị",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ORG-003",
+      "title": "Repository chức vụ",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ORG-004",
+      "title": "Màn hình chức vụ và tích hợp form nhân sự",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "EQ-001",
+      "title": "Danh mục nhóm thiết bị",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "EQ-002",
+      "title": "Chốt chế độ theo dõi từng chiếc hoặc số lượng",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "EQ-003",
+      "title": "Equipment repository",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "EQ-004",
+      "title": "Form thêm/sửa thiết bị",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "EQ-005",
+      "title": "Danh sách và chi tiết thiết bị",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-001",
+      "title": "Warehouse repository và màn hình kho",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-002",
+      "title": "Inventory ledger service",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-003",
+      "title": "Phiếu nhập kho dạng nháp",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-004",
+      "title": "Ghi sổ phiếu nhập",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-005",
+      "title": "Phiếu xuất kho dạng nháp",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-006",
+      "title": "Ghi sổ phiếu xuất",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-007",
+      "title": "Điều chuyển giữa kho",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-008",
+      "title": "Kiểm kê và điều chỉnh",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "INV-009",
+      "title": "Màn hình tồn kho và lịch sử",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ASG-001",
+      "title": "Assignment repository và biểu mẫu nháp",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ASG-002",
+      "title": "Xác nhận cấp phát",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ASG-003",
+      "title": "Thu hồi thiết bị",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "ASG-004",
+      "title": "Lịch sử cấp phát theo người và thiết bị",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "MNT-001",
+      "title": "Maintenance repository",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "MNT-002",
+      "title": "Tạo và cập nhật hồ sơ bảo trì",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "MNT-003",
+      "title": "Khóa cấp phát khi thiết bị sửa chữa",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "MNT-004",
+      "title": "Báo cáo bảo trì",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DOC-001",
+      "title": "Thiết kế file storage service",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "DOC-002",
+      "title": "Màn hình đính kèm tài liệu",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REP-001",
+      "title": "Report query service",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REP-002",
+      "title": "Màn hình báo cáo và bộ lọc",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REP-003",
+      "title": "Xuất Excel",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REP-004",
+      "title": "Xuất PDF",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REP-005",
+      "title": "Kiểm thử quyền và độ chính xác báo cáo",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "BKP-001",
+      "title": "Thiết kế định dạng backup",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "BKP-002",
+      "title": "Tạo backup service",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "BKP-003",
+      "title": "Kiểm tra backup",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "BKP-004",
+      "title": "Phục hồi vào vùng tạm",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "BKP-005",
+      "title": "Giao diện backup/restore",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AUD-001",
+      "title": "Audit log service",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-001",
+      "title": "Kiểm thử toàn bộ màn hình điện thoại",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-002",
+      "title": "Kiểm thử tablet và landscape",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-003",
+      "title": "Kiểm tra khả năng truy cập cơ bản",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "UI-004",
+      "title": "Kiểm tra tiếng Việt và định dạng",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "QA-001",
+      "title": "Tạo bộ dữ liệu kiểm thử tổng hợp",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "QA-002",
+      "title": "Kiểm thử luồng nghiệp vụ đầu-cuối",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "QA-003",
+      "title": "Kiểm thử phân quyền tổng thể",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "QA-004",
+      "title": "Kiểm thử ngoại tuyến và khởi động lại",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "QA-005",
+      "title": "Kiểm thử dữ liệu lớn và hiệu năng",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "QA-006",
+      "title": "Kiểm thử backup/restore sau luồng thực",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "QA-007",
+      "title": "Kiểm thử hồi quy toàn bộ",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REL-001",
+      "title": "Chốt phiên bản và changelog",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REL-002",
+      "title": "Kiểm tra cấu hình Android release",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REL-003",
+      "title": "Build APK debug và smoke test",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REL-004",
+      "title": "Build APK release",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REL-005",
+      "title": "Kiểm thử nâng cấp và bảo toàn dữ liệu",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "REL-006",
+      "title": "Đóng gói bàn giao",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-001",
+      "title": "Chuẩn hóa định dạng status.json",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-002",
+      "title": "Tạo script kiểm tra status",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-003",
+      "title": "Tạo dashboard từ status.json",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-004",
+      "title": "Tạo task runner có chế độ dry-run",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-005",
+      "title": "Tạo báo cáo kết quả task",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-006",
+      "title": "Thử điều phối OpenCode có xác nhận",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-007",
+      "title": "Thêm vòng sửa lỗi giới hạn",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-008",
+      "title": "Bảo vệ phạm vi workspace",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    },
+    {
+      "id": "AI-009",
+      "title": "Bảng tiến độ hai cửa sổ",
+      "status": "NOT_STARTED",
+      "approval_status": "NOT_APPROVED",
+      "attempts": 0,
+      "tests": [],
+      "evidence": [],
+      "blocked_reason": null
+    }
+  ]
+}

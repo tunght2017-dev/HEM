@@ -39,9 +39,14 @@ def layout(title: str, body: str, user=None, msg: str = "", err: str = ""):
           <a href='/stock'>Nhập/Xuất/Tồn</a>
           <a href='/assignments'>Cấp phát</a>
           <a href='/maintenance'>Bảo trì</a>
+          <a href='/transfers'>Điều chuyển</a>
+          <a href='/disposals'>Thanh lý</a>
+          <a href='/reports'>Báo cáo</a>
+          <a href='/backup'>Sao lưu</a>
           <a href='/audit'>Nhật ký</a>
           <span class='spacer'></span>
           <span class='user'>{esc(user['full_name'])} ({esc(user['role_code'])})</span>
+          <a href='/change-password'>Đổi mật khẩu</a>
           <a href='/logout'>Đăng xuất</a>
         </nav>"""
     flash = ""
@@ -157,6 +162,15 @@ class Handler(BaseHTTPRequestHandler):
                 sid = self._cookies().get(SESSION_COOKIE)
                 if sid and sid in SESSIONS: del SESSIONS[sid]
                 return self._redirect('/login', [('Set-Cookie', f'{SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly')])
+            if path == '/change-password':
+                if self._need_login(): return
+                user = self._user()
+                body = """<h2>Đổi mật khẩu</h2><div class='card' style='max-width:520px'><form method='post' action='/change-password'>
+                <label>Mật khẩu cũ</label><input type='password' name='old_password' required>
+                <label>Mật khẩu mới</label><input type='password' name='new_password' required>
+                <label>Nhập lại mật khẩu mới</label><input type='password' name='new_password2' required>
+                <p><button>Đổi mật khẩu</button></p></form></div>"""
+                return self._send(layout('Đổi mật khẩu', body, user))
             if self._need_login(): return
             user = self._user()
             conn = app_state.connect()
@@ -257,6 +271,51 @@ class Handler(BaseHTTPRequestHandler):
                     for r in rows: body += f"<tr><td>{r['id']}</td><td>{esc(r['code'])}</td><td>{esc(r['equipment_name'])}</td><td>{esc(r['maintenance_type'])}</td><td>{esc(r['status'])}</td><td>{esc(r['requested_date'])}</td></tr>"
                     body += "</table></div>"
                     return self._send(layout('Bảo trì', body, user))
+                if path == '/transfers':
+                    eqs=repo.list_equipment(); whs=repo.list_warehouses(); rows=repo.list_transfers()
+                    body = "<h2>Điều chuyển thiết bị</h2><div class='card'><h3>Tạo phiếu điều chuyển</h3><form method='post' action='/transfers/create'><div class='row'>"
+                    body += "<div><label>Mã phiếu</label><input name='code' required placeholder='DC-001'></div>"
+                    body += "<div><label>Thiết bị</label><select name='equipment_id'>" + ''.join(f"<option value='{e['id']}'>{esc(e['code'])} - {esc(e['name'])}</option>" for e in eqs) + "</select></div>"
+                    body += "<div><label>Từ kho</label><select name='from_warehouse_id'>" + ''.join(f"<option value='{w['id']}'>{esc(w['name'])}</option>" for w in whs) + "</select></div>"
+                    body += "<div><label>Đến kho</label><select name='to_warehouse_id'>" + ''.join(f"<option value='{w['id']}'>{esc(w['name'])}</option>" for w in whs) + "</select></div>"
+                    body += "<div><label>Số lượng</label><input type='number' min='1' name='quantity' required></div><div><label>Ngày điều chuyển</label><input type='date' name='transfer_date' required></div></div><label>Ghi chú</label><input name='note'><p><button>Điều chuyển</button></p></form></div>"
+                    body += "<div class='card'><h3>Danh sách</h3><table><tr><th>ID</th><th>Mã</th><th>Thiết bị</th><th>Từ kho</th><th>Đến kho</th><th>SL</th><th>Ngày</th></tr>" + ''.join(f"<tr><td>{r['id']}</td><td>{esc(r['code'])}</td><td>{esc(r['equipment_name'])}</td><td>{esc(r['from_name'])}</td><td>{esc(r['to_name'])}</td><td>{r['quantity']}</td><td>{esc(r['transfer_date'])}</td></tr>" for r in rows) + "</table></div>"
+                    return self._send(layout('Điều chuyển', body, user))
+                if path == '/disposals':
+                    eqs=repo.list_equipment(); whs=repo.list_warehouses(); rows=repo.list_disposals()
+                    body = "<h2>Thanh lý thiết bị</h2><div class='card'><h3>Tạo phiếu thanh lý</h3><form method='post' action='/disposals/create'><div class='row'>"
+                    body += "<div><label>Mã phiếu</label><input name='code' required placeholder='TL-001'></div>"
+                    body += "<div><label>Thiết bị</label><select name='equipment_id'>" + ''.join(f"<option value='{e['id']}'>{esc(e['code'])} - {esc(e['name'])}</option>" for e in eqs) + "</select></div>"
+                    body += "<div><label>Kho (trừ tồn nếu có)</label><select name='warehouse_id'><option value=''>--Không trừ kho--</option>" + ''.join(f"<option value='{w['id']}'>{esc(w['name'])}</option>" for w in whs) + "</select></div>"
+                    body += "<div><label>Số lượng</label><input type='number' min='1' name='quantity' required></div><div><label>Ngày thanh lý</label><input type='date' name='disposal_date' required></div><div><label>Người duyệt</label><input name='approved_by'></div></div><label>Lý do</label><input name='reason'><p><button>Lưu thanh lý</button></p></form></div>"
+                    body += "<div class='card'><h3>Danh sách</h3><table><tr><th>ID</th><th>Mã</th><th>Thiết bị</th><th>Kho</th><th>SL</th><th>Ngày</th><th>Lý do</th></tr>" + ''.join(f"<tr><td>{r['id']}</td><td>{esc(r['code'])}</td><td>{esc(r['equipment_name'])}</td><td>{esc(r.get('warehouse_name'))}</td><td>{r['quantity']}</td><td>{esc(r['disposal_date'])}</td><td>{esc(r.get('reason'))}</td></tr>" for r in rows) + "</table></div>"
+                    return self._send(layout('Thanh lý', body, user))
+                if path == '/reports':
+                    c = repo.dashboard_counts()
+                    body = "<h2>Báo cáo / Thống kê</h2><div class='grid'>"
+                    for k,v in [('Nhân viên',c['employees']),('Phòng ban',c['departments']),('Thiết bị',c['equipment']),('Kho',c['warehouses']),('Cấp phát đang giữ',c['assignments_active']),('Bảo trì đang mở',c['maintenance_open']),('Phiếu điều chuyển',c['transfers']),('Phiếu thanh lý',c['disposals'])]:
+                        body += f"<div class='stat'><div class='muted'>{esc(k)}</div><div class='n'>{v}</div></div>"
+                    body += "</div><div class='card'><h3>Xuất dữ liệu</h3><p><a class='btn' href='/export.csv?table=employees'>CSV nhân viên</a> <a class='btn' href='/export.csv?table=equipment'>CSV thiết bị</a> <a class='btn' href='/export.csv?table=assignments'>CSV cấp phát</a> <a class='btn' href='/export.csv?table=stock_movements'>CSV giao dịch kho</a></p></div>"
+                    return self._send(layout('Báo cáo', body, user))
+                if path == '/export.csv':
+                    import csv, io
+                    table = (qs.get('table') or [''])[0]
+                    allowed = {'employees':'SELECT * FROM employees','equipment':'SELECT * FROM equipment','assignments':'SELECT * FROM assignments','stock_movements':'SELECT * FROM stock_movements'}
+                    if table not in allowed: return self._send(layout('Lỗi','<div class=card>Bảng không hợp lệ.</div>', user),400)
+                    rows = repo.rows(allowed[table])
+                    out = io.StringIO(); w = csv.DictWriter(out, fieldnames=list(rows[0].keys()) if rows else ['empty']); w.writeheader(); w.writerows(rows)
+                    b = out.getvalue().encode('utf-8-sig')
+                    self.send_response(200); self.send_header('Content-Type','text/csv; charset=utf-8'); self.send_header('Content-Disposition', f'attachment; filename="{table}.csv"'); self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b); return
+                if path == '/backup':
+                    import os
+                    body = f"<h2>Sao lưu / Phục hồi</h2><div class='card'><p>DB hiện tại: <code>{esc(app_state.db_file)}</code></p><p>Kích thước: {os.path.getsize(app_state.db_file) if os.path.exists(app_state.db_file) else 0} bytes</p><p><a class='btn' href='/backup/download'>Tải bản sao DB (.db)</a></p><p class='muted'>Phục hồi: dừng ứng dụng, thay file data/hem.db bằng bản sao đã lưu (giữ bản backup cũ).</p></div>"
+                    return self._send(layout('Sao lưu', body, user))
+                if path == '/backup/download':
+                    import os
+                    dbf = app_state.db_file
+                    if not os.path.exists(dbf): return self._send(layout('Lỗi','<div class=card>Không thấy DB.</div>',user),404)
+                    b = open(dbf,'rb').read()
+                    self.send_response(200); self.send_header('Content-Type','application/octet-stream'); self.send_header('Content-Disposition','attachment; filename="hem_backup.db"'); self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b); return
                 if path == '/audit':
                     rows = repo.list_audit(200)
                     body = "<h2>Nhật ký thao tác</h2><div class='card'><table><tr><th>Thời gian</th><th>User</th><th>Hành động</th><th>Đối tượng</th><th>ID</th><th>Chi tiết</th></tr>"
@@ -291,13 +350,34 @@ class Handler(BaseHTTPRequestHandler):
                     sid = secrets.token_hex(24)
                     SESSIONS[sid] = user
                     conn.commit()
-                    return self._redirect('/', [('Set-Cookie', f'{SESSION_COOKIE}={sid}; Path=/; HttpOnly')])
+                    dest = '/change-password' if user.get('must_change_password') else '/'
+                    return self._redirect(dest, [('Set-Cookie', f'{SESSION_COOKIE}={sid}; Path=/; HttpOnly')])
                 except AuthError as e:
                     conn.close()
                     return self._send(render_login(str(e)), 401)
                 finally:
                     try: conn.close()
                     except: pass
+            if path == '/change-password':
+                if self._need_login(): return
+                user = self._user()
+                oldp=f('old_password'); newp=f('new_password'); newp2=f('new_password2')
+                if newp != newp2:
+                    conn=app_state.connect(); conn.close()
+                    return self._send(layout('Đổi mật khẩu', "<div class='card'><p class='err'>Mật khẩu mới nhập lại không khớp.</p><p><a href='/change-password'>Thử lại</a></p></div>", user), 400)
+                conn = app_state.connect(); auth = AuthService(conn)
+                try:
+                    auth.change_password(user['id'], oldp, newp)
+                    # refresh session
+                    sid = self._cookies().get(SESSION_COOKIE)
+                    u2 = Repo(conn).get_user(user['id'])
+                    conn.commit()
+                    if sid: SESSIONS[sid]=u2
+                    conn.close()
+                    return self._redirect('/')
+                except Exception as e:
+                    conn.close()
+                    return self._send(layout('Đổi mật khẩu', f"<div class='card'><p class='err'>{esc(str(e))}</p><p><a href='/change-password'>Thử lại</a></p></div>", user), 400)
             if self._need_login(): return
             user = self._user()
             conn = app_state.connect(); repo = Repo(conn)
@@ -323,6 +403,10 @@ class Handler(BaseHTTPRequestHandler):
                     repo.return_assignment(fint('assignment_id'), fint('quantity',0), f('return_date'), f('condition_note'), user['id'])
                 elif path == '/maintenance/create':
                     repo.create_maintenance({'code':f('code'),'equipment_id':fint('equipment_id'),'maintenance_type':f('maintenance_type','MAINTENANCE'),'description':f('description'),'requested_date':f('requested_date'),'status':'OPEN'}, user['id'])
+                elif path == '/transfers/create':
+                    repo.create_transfer(f('code'), fint('equipment_id'), fint('from_warehouse_id'), fint('to_warehouse_id'), fint('quantity',0), f('transfer_date'), f('note'), user['id'])
+                elif path == '/disposals/create':
+                    repo.create_disposal(f('code'), fint('equipment_id'), fint('warehouse_id'), fint('quantity',0), f('disposal_date'), f('reason'), f('approved_by'), user['id'])
                 else:
                     conn.close(); return self._send(layout('404', '<div class=card>Không tìm thấy.</div>', user), 404)
                 conn.commit()
@@ -330,7 +414,7 @@ class Handler(BaseHTTPRequestHandler):
                 conn.rollback(); conn.close()
                 return self._send(layout('Lỗi', f"<div class='card'><h3>Lỗi thao tác</h3><p>{esc(str(e))}</p><p><a href='{esc(path.rsplit('/',1)[0] or '/')}'>Quay lại</a></p></div>", user), 400)
             conn.close()
-            target = {'/departments/create':'/departments','/categories/create':'/equipment','/warehouses/create':'/warehouses','/employees/create':'/employees','/equipment/create':'/equipment','/stock/in':'/stock','/stock/out':'/stock','/assignments/create':'/assignments','/assignments/return':'/assignments','/maintenance/create':'/maintenance'}.get(path,'/')
+            target = {'/departments/create':'/departments','/categories/create':'/equipment','/warehouses/create':'/warehouses','/employees/create':'/employees','/equipment/create':'/equipment','/stock/in':'/stock','/stock/out':'/stock','/assignments/create':'/assignments','/assignments/return':'/assignments','/maintenance/create':'/maintenance','/transfers/create':'/transfers','/disposals/create':'/disposals'}.get(path,'/')
             return self._redirect(target)
         except Exception:
             tb = traceback.format_exc(limit=3)

@@ -21,6 +21,16 @@ class AuthService:
         self.repo.conn.commit()
         return user
 
+    def change_password(self, user_id: int, old_password: str, new_password: str):
+        user = self.repo.get_user(user_id)
+        if not user:
+            raise AuthError("Tài khoản không tồn tại")
+        if not verify_password(old_password, user['password_hash']):
+            raise AuthError("Mật khẩu cũ không đúng")
+        from ..core.security import hash_password
+        self.repo.update_password(user_id, hash_password(new_password), must_change=False, actor_id=user_id)
+        self.repo.conn.commit()
+
     def require_role(self, user: dict, allowed: set[str]):
         if user.get('role_code') not in allowed:
             raise AuthError("Không có quyền thực hiện thao tác này")

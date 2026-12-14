@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
   full_name TEXT NOT NULL,
   role_id INTEGER NOT NULL REFERENCES roles(id),
   is_active INTEGER NOT NULL DEFAULT 1,
+  must_change_password INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
 );
 
@@ -178,6 +179,32 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   entity_id TEXT,
   detail TEXT,
   created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS transfers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL UNIQUE,
+  equipment_id INTEGER NOT NULL REFERENCES equipment(id),
+  from_warehouse_id INTEGER NOT NULL REFERENCES warehouses(id),
+  to_warehouse_id INTEGER NOT NULL REFERENCES warehouses(id),
+  quantity INTEGER NOT NULL,
+  transfer_date TEXT NOT NULL,
+  note TEXT,
+  created_at TEXT NOT NULL,
+  created_by INTEGER REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS disposals (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL UNIQUE,
+  equipment_id INTEGER NOT NULL REFERENCES equipment(id),
+  warehouse_id INTEGER REFERENCES warehouses(id),
+  quantity INTEGER NOT NULL,
+  disposal_date TEXT NOT NULL,
+  reason TEXT,
+  approved_by TEXT,
+  created_at TEXT NOT NULL,
+  created_by INTEGER REFERENCES users(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_emp_code ON employees(code);

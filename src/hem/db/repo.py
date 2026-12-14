@@ -29,6 +29,16 @@ class Repo:
             (username,),
         )
 
+    def get_user(self, user_id: int):
+        return self.one("SELECT u.*, r.code as role_code, r.name as role_name FROM users u JOIN roles r ON r.id=u.role_id WHERE u.id=?", (user_id,))
+
+    def update_password(self, user_id: int, password_hash: str, must_change: bool=False, actor_id=None):
+        self.conn.execute("UPDATE users SET password_hash=?, must_change_password=? WHERE id=?", (password_hash, 1 if must_change else 0, user_id))
+        self.audit(actor_id, 'UPDATE_PASSWORD', 'users', user_id, None)
+
+    def list_roles(self):
+        return self.rows("SELECT * FROM roles ORDER BY id")
+
     def list_users(self):
         return self.rows("SELECT u.id,u.username,u.full_name,u.is_active,u.created_at,r.code as role_code,r.name as role_name FROM users u JOIN roles r ON r.id=u.role_id ORDER BY u.id DESC")
 
@@ -262,6 +272,39 @@ class Repo:
         self.conn.execute("UPDATE maintenance_records SET status=?, completed_date=? WHERE id=?", (status, completed_date, rec_id))
         self.audit(actor_id,'UPDATE','maintenance_records',rec_id,status)
 
+    # --- transfers / disposals ---
+    def list_transfers(self):
+        return self.rows("""SELECT t.*, e.code as equipment_code,e.name as equipment_name, fw.name as from_name, tw.name as to_name
+            FROM transfers t JOIN equipment e ON e.id=t.equipment_id
+            JOIN warehouses fw ON fw.id=t.from_warehouse_id JOIN warehouses tw ON tw.id=t.to_warehouse_id ORDER BY t.id DESC""")
+    def create_transfer(self, code, equipment_id, from_wh, to_wh, quantity, transfer_date, note='', actor_id=None):
+        if quantity <= 0: raise ValueError('Số lượng phải > 0')
+        if from_wh == to_wh: raise ValueError('Kho nguồn và kho đích phải khác nhau')
+        self._apply_balance_delta(equipment_id, from_wh, -quantity)
+        self._apply_balance_delta(equipment_id, to_wh, quantity)
+        cur = self.conn.execute("""INSERT INTO transfers(code,equipment_id,from_warehouse_id,to_warehouse_id,quantity,transfer_date,note,created_at,created_by)
+            VALUES(?,?,?,?,?,?,?,?,?)""", (code.strip(), equipment_id, from_wh, to_wh, quantity, transfer_date, note, now_iso(), actor_id))
+        self.conn.execute("""INSERT INTO stock_movements(movement_type,ref_code,equipment_id,warehouse_id,employee_id,quantity,unit_cost,note,created_at,created_by)
+            VALUES('TRANSFER_OUT',?,?,?,?,NULL,?,0,?,?,?)""", (code, equipment_id, from_wh, -abs(quantity), f'Điều chuyển đến kho {to_wh}. {note}', now_iso(), actor_id))
+        self.conn.execute("""INSERT INTO stock_movements(movement_type,ref_code,equipment_id,warehouse_id,employee_id,quantity,unit_cost,note,created_at,created_by)
+            VALUES('TRANSFER_IN',?,?,?,?,NULL,?,0,?,?,?)""", (code, equipment_id, to_wh, abs(quantity), f'Điều chuyển từ kho {from_wh}. {note}', now_iso(), actor_id))
+        self.audit(actor_id,'TRANSFER','transfers',cur.lastrowid,code)
+        return cur.lastrowid
+
+    def list_disposals(self):
+        return self.rows("""SELECT d.*, e.code as equipment_code,e.name as equipment_name,w.name as warehouse_name
+            FROM disposals d JOIN equipment e ON e.id=d.equipment_id LEFT JOIN warehouses w ON w.id=d.warehouse_id ORDER BY d.id DESC""")
+    def create_disposal(self, code, equipment_id, warehouse_id, quantity, disposal_date, reason='', approved_by='', actor_id=None):
+        if quantity <= 0: raise ValueError('Số lượng phải > 0')
+        if warehouse_id:
+            self._apply_balance_delta(equipment_id, warehouse_id, -quantity)
+        cur = self.conn.execute("""INSERT INTO disposals(code,equipment_id,warehouse_id,quantity,disposal_date,reason,approved_by,created_at,created_by)
+            VALUES(?,?,?,?,?,?,?,?,?)""", (code.strip(), equipment_id, warehouse_id, quantity, disposal_date, reason, approved_by, now_iso(), actor_id))
+        self.conn.execute("""INSERT INTO stock_movements(movement_type,ref_code,equipment_id,warehouse_id,employee_id,quantity,unit_cost,note,created_at,created_by)
+            VALUES('DISPOSAL',?,?,?,?,NULL,?,0,?,?,?)""", (code, equipment_id, warehouse_id, -abs(quantity), reason, now_iso(), actor_id))
+        self.audit(actor_id,'DISPOSAL','disposals',cur.lastrowid,code)
+        return cur.lastrowid
+
     # --- audit / dashboard ---
     def list_audit(self, limit=200):
         return self.rows("""SELECT a.*, u.username FROM audit_logs a LEFT JOIN users u ON u.id=a.user_id ORDER BY a.id DESC LIMIT ?""", (limit,))
@@ -275,4 +318,6 @@ class Repo:
             'warehouses': c("SELECT COUNT(*) as c FROM warehouses"),
             'assignments_active': c("SELECT COUNT(*) as c FROM assignments WHERE status IN ('ASSIGNED','PARTIAL_RETURNED')"),
             'maintenance_open': c("SELECT COUNT(*) as c FROM maintenance_records WHERE status IN ('OPEN','IN_PROGRESS')"),
+            'transfers': c("SELECT COUNT(*) as c FROM transfers"),
+            'disposals': c("SELECT COUNT(*) as c FROM disposals"),
         }
