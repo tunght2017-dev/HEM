@@ -23,8 +23,10 @@ jobs:
         with:
           channel: stable
           flutter-version: '3.24.5'
+          cache: true
       - run: flutter --version
       - run: flutter pub get
+      - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --release --target-platform android-arm64
       - name: Upload APK

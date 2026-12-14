@@ -13,3 +13,5 @@ dist/
 .env
 .toolchain/
 android_webview_backup/
+backups/
+*.tar.gz
