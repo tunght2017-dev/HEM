@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+backups/*.tar.gz
+build/
+dist/
+*.apk
+*.keystore
+.env
