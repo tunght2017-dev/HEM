@@ -88,6 +88,10 @@ input,select {
   font-size:14px;
   margin:4px 3px 4px 0;
 }
+.personnel-search-controls {display:flex;gap:8px;align-items:center}
+.personnel-search-controls input {flex:1;min-width:0;margin:0}
+.personnel-sort-control {display:flex;align-items:center;gap:8px;margin-top:12px}
+.personnel-sort-control select {margin:0}
 .primary {
   background:var(--primary);
   color:white;
@@ -118,6 +122,9 @@ footer {padding:15px;color:#8290a2;font-size:12px}
   }
   nav button {font-size:12px;padding:11px 7px}
   main {padding:15px}
+  .personnel-search-controls {width:100%}
+  .personnel-sort-control {align-items:stretch;flex-direction:column}
+  .personnel-sort-control select {width:100%}
 }
 </style>
 </head><link rel="manifest" href="./manifest.json">
@@ -162,13 +169,26 @@ const modules = [
 
 let tasks = JSON.parse(localStorage.getItem("hem_tasks") || "[]");
 let personnel = JSON.parse(localStorage.getItem("hem_personnel") || "[]");
+let personnelSearchQuery = "";
+let personnelSortOrder = "original";
+let editingPersonnelIndex = null;
+let editingPersonnelDraft = null;
+let currentPage = null;
 
 function saveData() {
   localStorage.setItem("hem_tasks", JSON.stringify(tasks));
   localStorage.setItem("hem_personnel", JSON.stringify(personnel));
 }
 
-function showPage(page) {
+function showPage(page, capturePersonnelDraft = true) {
+  if(capturePersonnelDraft && currentPage === "Personnel" && editingPersonnelIndex !== null) {
+    editingPersonnelDraft = {
+      name:document.getElementById("personName").value,
+      position:document.getElementById("personPosition").value
+    };
+  }
+  currentPage = page;
+
   document.querySelectorAll("#menu button").forEach(button => {
     button.classList.toggle("active",button.dataset.page === page);
   });
@@ -222,19 +242,45 @@ function showPage(page) {
       <h1>Personnel</h1>
       <div class="subtitle">Personnel Management</div>
       <div class="panel">
-        <h3>Add Personnel</h3>
+        <h3 id="personFormTitle">Add Personnel</h3>
         <input id="personName" placeholder="Full name">
         <input id="personPosition" placeholder="Position">
-        <button class="primary" onclick="addPerson()">Add Personnel</button>
+        <button id="personSubmitButton" class="primary" onclick="savePerson()">Add Personnel</button>
+        <button id="personCancelButton" class="secondary" onclick="cancelPersonEdit()" hidden>Cancel</button>
       </div>
       <div class="panel">
         <h3>Personnel List</h3>
+        <div class="personnel-search-controls">
+          <input id="personnelSearch" type="search" placeholder="Search by name or position" aria-label="Search personnel by name or position" oninput="searchPersonnel(this.value)">
+          <button id="clearPersonnelSearchButton" class="secondary" type="button" onclick="clearPersonnelSearch()" hidden>Clear</button>
+        </div>
+        <div class="personnel-sort-control">
+          <label for="personnelSort">Sort by</label>
+          <select id="personnelSort" aria-label="Sort personnel" onchange="setPersonnelSort(this.value)">
+            <option value="original">Original order</option>
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="position-asc">Position (A-Z)</option>
+            <option value="position-desc">Position (Z-A)</option>
+          </select>
+        </div>
         <table>
-          <thead><tr><th>Full Name</th><th>Position</th></tr></thead>
+          <thead><tr><th>Full Name</th><th>Position</th><th>Action</th></tr></thead>
           <tbody id="personRows"></tbody>
         </table>
       </div>`;
+    document.getElementById("personnelSearch").value = personnelSearchQuery;
+    document.getElementById("clearPersonnelSearchButton").hidden = !personnelSearchQuery;
+    document.getElementById("personnelSort").value = personnelSortOrder;
     renderPersonnel();
+    if(editingPersonnelIndex !== null && personnel[editingPersonnelIndex]) {
+      const draft = editingPersonnelDraft || personnel[editingPersonnelIndex];
+      document.getElementById("personFormTitle").textContent = "Edit Personnel";
+      document.getElementById("personName").value = draft.name || "";
+      document.getElementById("personPosition").value = draft.position || "";
+      document.getElementById("personSubmitButton").textContent = "Update Personnel";
+      document.getElementById("personCancelButton").hidden = false;
+    }
   }
 
   else if(page === "Settings") {
@@ -295,21 +341,114 @@ function deleteTask(index) {
   showPage("Tasks");
 }
 
-function addPerson() {
+function savePerson() {
   const name = document.getElementById("personName").value.trim();
   const position = document.getElementById("personPosition").value.trim();
   if(!name) {alert("Please enter a full name.");return;}
-  personnel.push({name,position});
+  if(editingPersonnelIndex === null) {
+    personnel.push({name,position});
+  } else {
+    const person = personnel[editingPersonnelIndex];
+    if(!person) {
+      alert("The selected personnel record is no longer available.");
+      cancelPersonEdit();
+      return;
+    }
+    personnel[editingPersonnelIndex] = {...person,name,position};
+  }
   saveData();
+  editingPersonnelIndex = null;
+  editingPersonnelDraft = null;
   showPage("Personnel");
+  resetPersonForm();
+}
+
+function addPerson() {
+  savePerson();
+}
+
+function editPerson(index) {
+  if(!Number.isInteger(index) || !personnel[index]) {
+    alert("The selected personnel record is no longer available.");
+    return;
+  }
+  editingPersonnelIndex = index;
+  editingPersonnelDraft = {
+    name:personnel[index].name || "",
+    position:personnel[index].position || ""
+  };
+  showPage("Personnel", false);
+}
+
+function cancelPersonEdit() {
+  editingPersonnelIndex = null;
+  editingPersonnelDraft = null;
+  showPage("Personnel");
+  resetPersonForm();
+}
+
+function resetPersonForm() {
+  document.getElementById("personFormTitle").textContent = "Add Personnel";
+  document.getElementById("personName").value = "";
+  document.getElementById("personPosition").value = "";
+  document.getElementById("personSubmitButton").textContent = "Add Personnel";
+  document.getElementById("personCancelButton").hidden = true;
+}
+
+function searchPersonnel(query) {
+  personnelSearchQuery = String(query || "");
+  const clearButton = document.getElementById("clearPersonnelSearchButton");
+  if(clearButton) clearButton.hidden = !personnelSearchQuery;
+  renderPersonnel();
+}
+
+function clearPersonnelSearch() {
+  personnelSearchQuery = "";
+  const searchInput = document.getElementById("personnelSearch");
+  if(searchInput) searchInput.value = "";
+  const clearButton = document.getElementById("clearPersonnelSearchButton");
+  if(clearButton) clearButton.hidden = true;
+  renderPersonnel();
+}
+
+function setPersonnelSort(sortOrder) {
+  const allowedSortOrders = ["original","name-asc","name-desc","position-asc","position-desc"];
+  if(!allowedSortOrders.includes(sortOrder)) {
+    alert("Select a valid personnel sort order.");
+    return;
+  }
+  personnelSortOrder = sortOrder;
+  renderPersonnel();
 }
 
 function renderPersonnel() {
   const rows = document.getElementById("personRows");
   if(!rows)return;
-  rows.innerHTML = personnel.length ? personnel.map(p=>`
-    <tr><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.position || "-")}</td></tr>
-  `).join("") : `<tr><td colspan="2">No personnel available.</td></tr>`;
+  const query = personnelSearchQuery.trim().toLowerCase();
+  const matches = personnel
+    .map((person,index)=>({person,index}))
+    .filter(({person}) => !query || [person.name,person.position]
+      .some(value => String(value || "").toLowerCase().includes(query)));
+
+  if(personnelSortOrder !== "original") {
+    const [field,direction] = personnelSortOrder.split("-");
+    const multiplier = direction === "desc" ? -1 : 1;
+    matches.sort((left,right) => {
+      const leftValue = String(left.person[field] ?? "").toLowerCase();
+      const rightValue = String(right.person[field] ?? "").toLowerCase();
+      return leftValue.localeCompare(rightValue) * multiplier || left.index - right.index;
+    });
+  }
+
+  rows.innerHTML = matches.length ? matches.map(({person,index})=>`
+    <tr>
+      <td>${escapeHTML(person.name)}</td>
+      <td>${escapeHTML(person.position || "-")}</td>
+      <td><button class="secondary" onclick="editPerson(${index})" ${editingPersonnelIndex !== null ? "disabled" : ""}>Edit</button></td>
+    </tr>
+  `).join("") : query
+    ? `<tr><td colspan="3">No personnel match your search.</td></tr>`
+    : `<tr><td colspan="3">No personnel available.</td></tr>`;
 }
 
 function escapeHTML(value) {

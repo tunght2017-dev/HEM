@@ -1,5 +1,6 @@
 
 const CACHE_NAME = "hem-cache-v1";
+const CACHE_PREFIX = "hem-cache-";
 
 const FILES_TO_CACHE = [
   "./",
@@ -23,7 +24,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     )
@@ -36,7 +37,15 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     fetch(event.request).catch(() =>
-      caches.match(event.request)
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cachedResponse) =>
+          cachedResponse ||
+          new Response("Resource unavailable offline", {
+            status: 503,
+            statusText: "Service Unavailable"
+          })
+        )
+      )
     )
   );
 });
