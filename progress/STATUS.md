@@ -8,7 +8,7 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 |---|---|---|
 | PWA Service Worker cache isolation and offline fallback | PASSED | Commit `4a9a3f3`; 5 Node tests pass; included in PR #1 |
 | Personnel edit using the existing name and position fields | PASSED | `index.html`; 4 focused personnel tests pass; preserves additional stored properties and does not change the localStorage shape. |
-| Automated PWA regression test workflow | BLOCKED | Latest checked run `50019954150` returned `action_required` with zero jobs. Exact cause is unconfirmed; owner/admin must inspect workflow approval and Actions access settings. |
+| Automated PWA regression test workflow | BLOCKED | Latest PR run `50022218457` returned `action_required` with zero jobs. Exact cause is unconfirmed; owner/admin must inspect workflow approval and Actions access settings. |
 | ERP architecture and schema | BLOCKED | No Flutter/Android source or SQLite implementation on `main`; D-001–D-010 and Q-01–Q-20 remain unresolved |
 | ERP business modules | BLOCKED | Requirements that determine employee fields, asset tracking, warehouses, approvals, permissions, and synchronization are not confirmed |
 | Android APK build | BLOCKED | No Android project/toolchain in the current branch; do not install tools, build, sign, or publish without authorization |
@@ -24,7 +24,7 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 - Branch: `animated-tribble`
 - Base: `main`
 - PR: https://github.com/tunght2017-dev/HEM/pull/1 (OPEN; do not merge without project-owner approval)
-- Last committed checkpoint: `2dcbec7`; personnel edit changes are currently uncommitted and intended for this PR.
+- Personnel edit implementation and tests are pushed in commit `fbdf862` to PR #1.
 
 ## Verification
 
@@ -35,7 +35,7 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 - `node --check tests/service-worker.test.js`: passed.
 - `node --check tests/personnel.test.js`: passed.
 - `git diff --check`: passed.
-- GitHub Actions run `50019954150`: `action_required`; no jobs started and no runner test result is available.
+- GitHub Actions run `50022218457`: `action_required`; no jobs started and no runner test result is available.
 
 ## Next safe actions
 
