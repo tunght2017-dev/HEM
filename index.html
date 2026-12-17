@@ -120,8 +120,15 @@ footer {padding:15px;color:#8290a2;font-size:12px}
   main {padding:15px}
 }
 </style>
-</head>
-<body>
+</head><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#172536">
+<body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
 
 <header>
   <h2>HEM</h2>
