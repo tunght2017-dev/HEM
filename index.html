@@ -88,6 +88,8 @@ input,select {
   font-size:14px;
   margin:4px 3px 4px 0;
 }
+.personnel-search-controls {display:flex;gap:8px;align-items:center}
+.personnel-search-controls input {flex:1;min-width:0;margin:0}
 .primary {
   background:var(--primary);
   color:white;
@@ -118,6 +120,7 @@ footer {padding:15px;color:#8290a2;font-size:12px}
   }
   nav button {font-size:12px;padding:11px 7px}
   main {padding:15px}
+  .personnel-search-controls {width:100%}
 }
 </style>
 </head><link rel="manifest" href="./manifest.json">
@@ -162,6 +165,7 @@ const modules = [
 
 let tasks = JSON.parse(localStorage.getItem("hem_tasks") || "[]");
 let personnel = JSON.parse(localStorage.getItem("hem_personnel") || "[]");
+let personnelSearchQuery = "";
 let editingPersonnelIndex = null;
 let editingPersonnelDraft = null;
 let currentPage = null;
@@ -241,11 +245,17 @@ function showPage(page, capturePersonnelDraft = true) {
       </div>
       <div class="panel">
         <h3>Personnel List</h3>
+        <div class="personnel-search-controls">
+          <input id="personnelSearch" type="search" placeholder="Search by name or position" aria-label="Search personnel by name or position" oninput="searchPersonnel(this.value)">
+          <button id="clearPersonnelSearchButton" class="secondary" type="button" onclick="clearPersonnelSearch()" hidden>Clear</button>
+        </div>
         <table>
           <thead><tr><th>Full Name</th><th>Position</th><th>Action</th></tr></thead>
           <tbody id="personRows"></tbody>
         </table>
       </div>`;
+    document.getElementById("personnelSearch").value = personnelSearchQuery;
+    document.getElementById("clearPersonnelSearchButton").hidden = !personnelSearchQuery;
     renderPersonnel();
     if(editingPersonnelIndex !== null && personnel[editingPersonnelIndex]) {
       const draft = editingPersonnelDraft || personnel[editingPersonnelIndex];
@@ -369,16 +379,40 @@ function resetPersonForm() {
   document.getElementById("personCancelButton").hidden = true;
 }
 
+function searchPersonnel(query) {
+  personnelSearchQuery = String(query || "");
+  const clearButton = document.getElementById("clearPersonnelSearchButton");
+  if(clearButton) clearButton.hidden = !personnelSearchQuery;
+  renderPersonnel();
+}
+
+function clearPersonnelSearch() {
+  personnelSearchQuery = "";
+  const searchInput = document.getElementById("personnelSearch");
+  if(searchInput) searchInput.value = "";
+  const clearButton = document.getElementById("clearPersonnelSearchButton");
+  if(clearButton) clearButton.hidden = true;
+  renderPersonnel();
+}
+
 function renderPersonnel() {
   const rows = document.getElementById("personRows");
   if(!rows)return;
-  rows.innerHTML = personnel.length ? personnel.map((p,i)=>`
+  const query = personnelSearchQuery.trim().toLowerCase();
+  const matches = personnel
+    .map((person,index)=>({person,index}))
+    .filter(({person}) => !query || [person.name,person.position]
+      .some(value => String(value || "").toLowerCase().includes(query)));
+
+  rows.innerHTML = matches.length ? matches.map(({person,index})=>`
     <tr>
-      <td>${escapeHTML(p.name)}</td>
-      <td>${escapeHTML(p.position || "-")}</td>
-      <td><button class="secondary" onclick="editPerson(${i})" ${editingPersonnelIndex !== null ? "disabled" : ""}>Edit</button></td>
+      <td>${escapeHTML(person.name)}</td>
+      <td>${escapeHTML(person.position || "-")}</td>
+      <td><button class="secondary" onclick="editPerson(${index})" ${editingPersonnelIndex !== null ? "disabled" : ""}>Edit</button></td>
     </tr>
-  `).join("") : `<tr><td colspan="3">No personnel available.</td></tr>`;
+  `).join("") : query
+    ? `<tr><td colspan="3">No personnel match your search.</td></tr>`
+    : `<tr><td colspan="3">No personnel available.</td></tr>`;
 }
 
 function escapeHTML(value) {

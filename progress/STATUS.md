@@ -8,7 +8,8 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 |---|---|---|
 | PWA Service Worker cache isolation and offline fallback | PASSED | Commit `4a9a3f3`; 5 Node tests pass; included in PR #1 |
 | Personnel edit using the existing name and position fields | PASSED | `index.html`; 4 focused personnel tests pass; preserves additional stored properties and does not change the localStorage shape. |
-| Automated PWA regression test workflow | BLOCKED | Latest PR run `50022218457` returned `action_required` with zero jobs. Exact cause is unconfirmed; owner/admin must inspect workflow approval and Actions access settings. |
+| Personnel search and filter | PASSED | `index.html`; searches existing name/position fields case-insensitively, supports clear/no-results states, and does not persist search state. |
+| Automated PWA regression test workflow | BLOCKED | Last confirmed PR run before this change, `50022218457`, returned `action_required` with zero jobs. Exact cause is unconfirmed; owner/admin must inspect workflow approval and Actions access settings. |
 | ERP architecture and schema | BLOCKED | No Flutter/Android source or SQLite implementation on `main`; D-001–D-010 and Q-01–Q-20 remain unresolved |
 | ERP business modules | BLOCKED | Requirements that determine employee fields, asset tracking, warehouses, approvals, permissions, and synchronization are not confirmed |
 | Android APK build | BLOCKED | No Android project/toolchain in the current branch; do not install tools, build, sign, or publish without authorization |
@@ -29,8 +30,9 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 ## Verification
 
 - `node --test tests/service-worker.test.js`: 5 passed.
-- `node --test tests/*.test.js`: 9 passed (4 personnel, 5 Service Worker); local Node run only.
+- `node --test tests/*.test.js`: 13 passed (8 personnel, 5 Service Worker); local Node run only.
 - Personnel edit updates the existing record in place, preserves other stored properties, rejects a blank name, and keeps/cancels an unsaved draft across menu navigation.
+- Personnel search filters on name/position, ignores letter case, reports no matches, restores all rows on clear, preserves original edit indices, and leaves localStorage unchanged until add/edit is explicitly saved.
 - `node --check service-worker.js`: passed.
 - `node --check tests/service-worker.test.js`: passed.
 - `node --check tests/personnel.test.js`: passed.
