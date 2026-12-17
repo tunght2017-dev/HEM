@@ -7,17 +7,23 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 | Work item | Status | Evidence |
 |---|---|---|
 | PWA Service Worker cache isolation and offline fallback | PASSED | Commit `4a9a3f3`; 5 Node tests pass; included in PR #1 |
-| Automated PWA regression test workflow | IN_PROGRESS | Workflow added in this branch; awaiting GitHub Actions run |
+| Automated PWA regression test workflow | BLOCKED | Local tests pass. GitHub Actions run `50016241722` returned `action_required` with zero jobs; repository approval is required. |
 | ERP architecture and schema | BLOCKED | No Flutter/Android source or SQLite implementation on `main`; D-001–D-010 and Q-01–Q-20 remain unresolved |
 | ERP business modules | BLOCKED | Requirements that determine employee fields, asset tracking, warehouses, approvals, permissions, and synchronization are not confirmed |
 | Android APK build | BLOCKED | No Android project/toolchain in the current branch; do not install tools, build, sign, or publish without authorization |
+
+## Source and branch findings
+
+- `main` is the current PWA source: HTML/CSS/JavaScript, a manifest and Service Worker, plus a packaged APK whose source relationship is unverified.
+- `master` contains a separate Flutter/SQLite application and an APK workflow. The GitHub compare API reports no common ancestor between `main` and `master`; its source has not been merged or copied into this worktree.
+- The legacy APK workflow builds a release APK and downloads Flutter/Java dependencies in CI. It is not the requested debug workflow and is not adopted here.
 
 ## Current branch and review
 
 - Branch: `animated-tribble`
 - Base: `main`
 - PR: https://github.com/tunght2017-dev/HEM/pull/1 (OPEN; do not merge without project-owner approval)
-- Last completed implementation commit: `4a9a3f3`
+- Last completed implementation commit: `4a9a3f3`; CI/progress follow-up is pending review in this PR.
 
 ## Verification
 
@@ -25,10 +31,10 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 - `node --check service-worker.js`: passed.
 - `node --check tests/service-worker.test.js`: passed.
 - `git diff --check`: passed.
-- CI status for the workflow added in this branch: pending.
+- GitHub Actions run `50016241722`: `action_required`; no jobs started and no runner test result is available.
 
 ## Next safe actions
 
-1. Verify the GitHub Actions run for the PWA regression workflow.
-2. Continue reviewing the checked-in HEM specifications and map implementation tasks to their dependencies.
+1. Project owner approves the required GitHub Actions run, then verify its result.
+2. Review and answer the OPEN decisions listed in `progress/DECISIONS.md`.
 3. Keep tasks dependent on OPEN decisions blocked; do not create or migrate the ERP database until its schema and platform are approved.
