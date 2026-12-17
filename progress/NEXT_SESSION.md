@@ -14,6 +14,9 @@
 
 ## Current product and evidence
 
+- P0 verification at this checkpoint: branch `animated-tribble`, HEAD `e14b369ef385fc1f8c62223578b403acfee9b50e`, clean worktree, PR #1 OPEN.
+- P1 verification found remote `master` with `pubspec.yaml`, `lib/`, `android/`, and two Dart tests, but no local Flutter toolchain and no Flutter source on the assigned PWA branch. It was not switched to, merged, copied, or built.
+- P2 verification preserves 112 catalog IDs and 112 `NOT_STARTED` status records. `HR-007` names missing `ORG-005`; this dependency is BLOCKED pending source correction or owner evidence.
 - The assigned branch is a PWA. Personnel add/edit/search/sort on `name`/`position` and Service Worker behavior are locally tested.
 - PWA behavior is not acceptance of the Flutter/SQLite ERP task cards.
 - The source supplement contains 112 unique task cards, all archived `NOT_STARTED`. `HR-007` references missing prerequisite `ORG-005`; preserve and report this discrepancy.

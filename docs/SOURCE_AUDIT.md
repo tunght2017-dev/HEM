@@ -1,8 +1,8 @@
 # HEM source and repository audit
 
-**Snapshot:** 2026-12-17
+**Snapshot:** 2026-12-17, verified checkpoint `e14b369`
 **Repository:** `tunght2017-dev/HEM`
-**Audited worktree:** `animated-tribble`, HEAD `f198f62`
+**Audited worktree:** `animated-tribble`, HEAD `e14b369`
 **Scope:** read-only inspection. No branches were switched, fetched, merged, or modified during the audit.
 
 ## Git and review state
