@@ -43,6 +43,11 @@ function createApp(initialPersonnel = []) {
   return {context,elements,storage,alerts};
 }
 
+function renderedPersonnelNames(elements) {
+  const rows = elements.get("personRows").innerHTML;
+  return [...rows.matchAll(/<tr>\s*<td>(.*?)<\/td>/g)].map(([,name]) => name);
+}
+
 test("the existing add-personnel action still creates a basic record", () => {
   const {context,storage} = createApp();
 
@@ -212,5 +217,80 @@ test("search remains compatible with adding and editing personnel", () => {
     {name:"Mai Tran",position:"Accountant"},
     {name:"Mai Nguyen",position:"Accountant"},
     {name:"Linh Tran",position:"Engineer"}
+  ]);
+});
+
+test("personnel sort defaults to original order and supports all case-insensitive modes", () => {
+  const {context,elements} = createApp([
+    {name:"zara",position:"Manager"},
+    {name:"Alice",position:"zoologist"},
+    {name:"mike",position:"Accountant"},
+    {name:"Bob",position:"analyst"}
+  ]);
+
+  assert.match(html, /onchange="setPersonnelSort\(this\.value\)"/);
+  context.showPage("Personnel");
+  assert.equal(elements.get("personnelSort").value, "original");
+  assert.deepEqual(renderedPersonnelNames(elements), ["zara","Alice","mike","Bob"]);
+
+  context.setPersonnelSort("name-asc");
+  assert.deepEqual(renderedPersonnelNames(elements), ["Alice","Bob","mike","zara"]);
+  context.setPersonnelSort("name-desc");
+  assert.deepEqual(renderedPersonnelNames(elements), ["zara","mike","Bob","Alice"]);
+
+  context.setPersonnelSort("position-asc");
+  assert.deepEqual(renderedPersonnelNames(elements), ["mike","Bob","zara","Alice"]);
+  context.setPersonnelSort("position-desc");
+  assert.deepEqual(renderedPersonnelNames(elements), ["Alice","zara","Bob","mike"]);
+});
+
+test("sorting combines with search and switching back restores original order without storage writes", () => {
+  const {context,elements,storage} = createApp([
+    {name:"Zara",position:"Ops"},
+    {name:"Linh",position:"Engineer"},
+    {name:"Mai",position:"Accountant"},
+    {name:"An",position:"Engineering"}
+  ]);
+
+  context.showPage("Personnel");
+  const originalStorage = [...storage.entries()];
+  context.searchPersonnel("engineer");
+  context.setPersonnelSort("name-asc");
+  assert.deepEqual(renderedPersonnelNames(elements), ["An","Linh"]);
+
+  context.setPersonnelSort("position-desc");
+  assert.deepEqual(renderedPersonnelNames(elements), ["An","Linh"]);
+  context.setPersonnelSort("original");
+  assert.deepEqual(renderedPersonnelNames(elements), ["Linh","An"]);
+  assert.deepEqual([...storage.entries()], originalStorage);
+
+  context.clearPersonnelSearch();
+  assert.deepEqual(renderedPersonnelNames(elements), ["Zara","Linh","Mai","An"]);
+  assert.deepEqual([...storage.entries()], originalStorage);
+});
+
+test("sorting remains active and correctly indexed through personnel edits and adds", () => {
+  const {context,elements,storage} = createApp([
+    {name:"Zoe",position:"Ops"},
+    {name:"Beta",position:"HR"}
+  ]);
+
+  context.showPage("Personnel");
+  context.setPersonnelSort("name-asc");
+  assert.deepEqual(renderedPersonnelNames(elements), ["Beta","Zoe"]);
+
+  context.editPerson(1);
+  elements.get("personName").value = "Charlie";
+  context.savePerson();
+  assert.deepEqual(renderedPersonnelNames(elements), ["Charlie","Zoe"]);
+
+  context.document.getElementById("personName").value = "Alpha";
+  context.document.getElementById("personPosition").value = "Finance";
+  context.addPerson();
+  assert.deepEqual(renderedPersonnelNames(elements), ["Alpha","Charlie","Zoe"]);
+  assert.deepEqual(JSON.parse(storage.get("hem_personnel")), [
+    {name:"Zoe",position:"Ops"},
+    {name:"Charlie",position:"HR"},
+    {name:"Alpha",position:"Finance"}
   ]);
 });

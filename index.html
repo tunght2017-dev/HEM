@@ -90,6 +90,8 @@ input,select {
 }
 .personnel-search-controls {display:flex;gap:8px;align-items:center}
 .personnel-search-controls input {flex:1;min-width:0;margin:0}
+.personnel-sort-control {display:flex;align-items:center;gap:8px;margin-top:12px}
+.personnel-sort-control select {margin:0}
 .primary {
   background:var(--primary);
   color:white;
@@ -121,6 +123,8 @@ footer {padding:15px;color:#8290a2;font-size:12px}
   nav button {font-size:12px;padding:11px 7px}
   main {padding:15px}
   .personnel-search-controls {width:100%}
+  .personnel-sort-control {align-items:stretch;flex-direction:column}
+  .personnel-sort-control select {width:100%}
 }
 </style>
 </head><link rel="manifest" href="./manifest.json">
@@ -166,6 +170,7 @@ const modules = [
 let tasks = JSON.parse(localStorage.getItem("hem_tasks") || "[]");
 let personnel = JSON.parse(localStorage.getItem("hem_personnel") || "[]");
 let personnelSearchQuery = "";
+let personnelSortOrder = "original";
 let editingPersonnelIndex = null;
 let editingPersonnelDraft = null;
 let currentPage = null;
@@ -249,6 +254,16 @@ function showPage(page, capturePersonnelDraft = true) {
           <input id="personnelSearch" type="search" placeholder="Search by name or position" aria-label="Search personnel by name or position" oninput="searchPersonnel(this.value)">
           <button id="clearPersonnelSearchButton" class="secondary" type="button" onclick="clearPersonnelSearch()" hidden>Clear</button>
         </div>
+        <div class="personnel-sort-control">
+          <label for="personnelSort">Sort by</label>
+          <select id="personnelSort" aria-label="Sort personnel" onchange="setPersonnelSort(this.value)">
+            <option value="original">Original order</option>
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="position-asc">Position (A-Z)</option>
+            <option value="position-desc">Position (Z-A)</option>
+          </select>
+        </div>
         <table>
           <thead><tr><th>Full Name</th><th>Position</th><th>Action</th></tr></thead>
           <tbody id="personRows"></tbody>
@@ -256,6 +271,7 @@ function showPage(page, capturePersonnelDraft = true) {
       </div>`;
     document.getElementById("personnelSearch").value = personnelSearchQuery;
     document.getElementById("clearPersonnelSearchButton").hidden = !personnelSearchQuery;
+    document.getElementById("personnelSort").value = personnelSortOrder;
     renderPersonnel();
     if(editingPersonnelIndex !== null && personnel[editingPersonnelIndex]) {
       const draft = editingPersonnelDraft || personnel[editingPersonnelIndex];
@@ -395,6 +411,16 @@ function clearPersonnelSearch() {
   renderPersonnel();
 }
 
+function setPersonnelSort(sortOrder) {
+  const allowedSortOrders = ["original","name-asc","name-desc","position-asc","position-desc"];
+  if(!allowedSortOrders.includes(sortOrder)) {
+    alert("Select a valid personnel sort order.");
+    return;
+  }
+  personnelSortOrder = sortOrder;
+  renderPersonnel();
+}
+
 function renderPersonnel() {
   const rows = document.getElementById("personRows");
   if(!rows)return;
@@ -403,6 +429,16 @@ function renderPersonnel() {
     .map((person,index)=>({person,index}))
     .filter(({person}) => !query || [person.name,person.position]
       .some(value => String(value || "").toLowerCase().includes(query)));
+
+  if(personnelSortOrder !== "original") {
+    const [field,direction] = personnelSortOrder.split("-");
+    const multiplier = direction === "desc" ? -1 : 1;
+    matches.sort((left,right) => {
+      const leftValue = String(left.person[field] ?? "").toLowerCase();
+      const rightValue = String(right.person[field] ?? "").toLowerCase();
+      return leftValue.localeCompare(rightValue) * multiplier || left.index - right.index;
+    });
+  }
 
   rows.innerHTML = matches.length ? matches.map(({person,index})=>`
     <tr>
