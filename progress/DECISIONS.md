@@ -1,6 +1,18 @@
-# HEM Decisions Awaiting Project Owner
+# HEM Decisions and Owner Confirmations
 
-All decisions below remain OPEN in the checked-in HEM decision register. This list is a request for confirmation, not a proposal or a record of approval. No option has been selected on the owner's behalf.
+The decisions not explicitly confirmed below remain OPEN. This register records the owner's words without treating technical test status as acceptance.
+
+## Confirmed product direction
+
+The owner directive of 2026-12-17 explicitly confirms:
+
+- Flutter/Dart as the target platform direction.
+- Native SQLite and offline-first operation.
+- Android phones/tablets and Windows PC support.
+- Future extensibility for Server–Client/LAN.
+- Vietnamese UI.
+
+These are `CONFIRMED` product-direction statements, not `APPROVED` implementation or release evidence. They do not select the v1 device topology, sync protocol, schema details, build host/Termux path, or unresolved business policies.
 
 ## Architecture and security decisions
 
@@ -15,7 +27,7 @@ All decisions below remain OPEN in the checked-in HEM decision register. This li
 | D-007 | Backup method, storage location, and retention count? |
 | D-008 | Require an app lock/session timeout; what policy? |
 | D-009 | Which password hashing and Android secure-storage approach is approved? |
-| D-010 | Approve Flutter/Dart and the Android build approach, including whether direct Termux builds are in scope? |
+| D-010 | Flutter/Dart is confirmed as the target; which build host is approved, and is direct Termux build in scope? These build-environment choices remain OPEN. |
 
 ## Product and operational questions
 
@@ -23,7 +35,7 @@ All decisions below remain OPEN in the checked-in HEM decision register. This li
 |---|---|
 | Q-01 | Is data for one independent device or shared across multiple devices? |
 | Q-02 | Local-only, LAN, or cloud; who administers any server? |
-| Q-03 | Android only, or is Windows desktop required? |
+| Q-03 | Android and Windows support are confirmed by the 2026-12-17 owner directive; exact Windows scope/build acceptance remains to be specified. |
 | Q-04 | Internal login, or no login for the initial version? |
 | Q-05 | Confirm the proposed ADMIN/MANAGER/DATA_ENTRY/VIEWER roles and department-level data scope? |
 | Q-06 | Which employee fields are required, optional, or must not be collected? |
@@ -39,7 +51,7 @@ All decisions below remain OPEN in the checked-in HEM decision register. This li
 | Q-16 | Manual/automatic backup, destination, and retention policy? |
 | Q-17 | Excel import, manual entry, or both? |
 | Q-18 | Expected counts of employees, assets, and annual transactions? |
-| Q-19 | Approved app name, logo, colors, and organization name? |
+| Q-19 | Vietnamese UI is confirmed; app name, logo, colors, and organization name remain OPEN. |
 | Q-20 | What may AI do in the app, and confirm that it must not make personnel decisions? |
 
 ## Implementation gate

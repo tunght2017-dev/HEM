@@ -10,8 +10,9 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 | Personnel edit using the existing name and position fields | PASSED | `index.html`; 4 focused personnel tests pass; preserves additional stored properties and does not change the localStorage shape. |
 | Personnel search and filter | PASSED | `index.html`; searches existing name/position fields case-insensitively, supports clear/no-results states, and does not persist search state. |
 | Personnel sorting | PASSED | `index.html`; supports original order, name A-Z/Z-A, and position A-Z/Z-A without changing stored array order. |
-| Automated PWA regression test workflow | BLOCKED | Last confirmed PR run before this change, `50022218457`, returned `action_required` with zero jobs. Exact cause is unconfirmed; owner/admin must inspect workflow approval and Actions access settings. |
-| ERP architecture and schema | BLOCKED | No Flutter/Android source or SQLite implementation on `main`; D-001–D-010 and Q-01–Q-20 remain unresolved |
+| Source audit, architecture snapshot, and traceability/task matrices | EVIDENCED | `docs/SOURCE_AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/TRACEABILITY_MATRIX.md`, `progress/TASK_MATRIX.md`; source task list remains intact. |
+| Automated PWA regression test workflow | BLOCKED | Latest checked PR run, `50024086255`, returned `action_required` with zero jobs. Exact cause is unconfirmed; owner/admin must inspect workflow approval and Actions access settings. |
+| ERP architecture and schema | BLOCKED | Owner confirms Flutter/Dart, SQLite, Android/Windows, offline-first direction; no Flutter source/toolchain on the assigned branch. D-001 topology, D-002/D-003, remaining schema decisions, and build host remain open. |
 | ERP business modules | BLOCKED | Requirements that determine employee fields, asset tracking, warehouses, approvals, permissions, and synchronization are not confirmed |
 | Android APK build | BLOCKED | No Android project/toolchain in the current branch; do not install tools, build, sign, or publish without authorization |
 
@@ -27,6 +28,7 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 - Base: `main`
 - PR: https://github.com/tunght2017-dev/HEM/pull/1 (OPEN; do not merge without project-owner approval)
 - Personnel edit implementation and tests are pushed in commit `fbdf862` to PR #1.
+- Personnel search and sorting are pushed in commits `ed34489` and `f198f62`; this source-audit checkpoint is based on `f198f62`.
 
 ## Verification
 
@@ -35,14 +37,15 @@ As of 2026-12-17. This file tracks verified work in the current repository branc
 - Personnel edit updates the existing record in place, preserves other stored properties, rejects a blank name, and keeps/cancels an unsaved draft across menu navigation.
 - Personnel search filters on name/position, ignores letter case, reports no matches, restores all rows on clear, preserves original edit indices, and leaves localStorage unchanged until add/edit is explicitly saved.
 - Personnel sorting is case-insensitive, composes with the active search, can return to original order, and does not mutate personnel records or localStorage.
+- Source task verification: 112 unique catalog IDs match 112 DOCX cards and 112 archived `NOT_STARTED` statuses; `HR-007` cites missing `ORG-005`.
+- GitHub Actions run `50024086255`: `action_required`; no jobs started and no runner test result is available.
 - `node --check service-worker.js`: passed.
 - `node --check tests/service-worker.test.js`: passed.
 - `node --check tests/personnel.test.js`: passed.
 - `git diff --check`: passed.
-- GitHub Actions run `50022218457`: `action_required`; no jobs started and no runner test result is available.
 
 ## Next safe actions
 
-1. Project owner approves the required GitHub Actions run, then verify its result.
-2. Review and answer the OPEN decisions listed in `progress/DECISIONS.md`.
-3. Keep tasks dependent on OPEN decisions blocked; do not create or migrate the ERP database until its schema and platform are approved.
+1. Repository owner/admin investigates the Actions `action_required` gate, then verify a real runner result.
+2. Resolve remaining OPEN decisions in `progress/DECISIONS.md`, including device topology, asset tracking, schema, and build host.
+3. Keep tasks dependent on OPEN decisions blocked; do not create or migrate the ERP database or import `master` until the corresponding gates are confirmed.
