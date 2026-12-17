@@ -162,13 +162,24 @@ const modules = [
 
 let tasks = JSON.parse(localStorage.getItem("hem_tasks") || "[]");
 let personnel = JSON.parse(localStorage.getItem("hem_personnel") || "[]");
+let editingPersonnelIndex = null;
+let editingPersonnelDraft = null;
+let currentPage = null;
 
 function saveData() {
   localStorage.setItem("hem_tasks", JSON.stringify(tasks));
   localStorage.setItem("hem_personnel", JSON.stringify(personnel));
 }
 
-function showPage(page) {
+function showPage(page, capturePersonnelDraft = true) {
+  if(capturePersonnelDraft && currentPage === "Personnel" && editingPersonnelIndex !== null) {
+    editingPersonnelDraft = {
+      name:document.getElementById("personName").value,
+      position:document.getElementById("personPosition").value
+    };
+  }
+  currentPage = page;
+
   document.querySelectorAll("#menu button").forEach(button => {
     button.classList.toggle("active",button.dataset.page === page);
   });
@@ -222,19 +233,28 @@ function showPage(page) {
       <h1>Personnel</h1>
       <div class="subtitle">Personnel Management</div>
       <div class="panel">
-        <h3>Add Personnel</h3>
+        <h3 id="personFormTitle">Add Personnel</h3>
         <input id="personName" placeholder="Full name">
         <input id="personPosition" placeholder="Position">
-        <button class="primary" onclick="addPerson()">Add Personnel</button>
+        <button id="personSubmitButton" class="primary" onclick="savePerson()">Add Personnel</button>
+        <button id="personCancelButton" class="secondary" onclick="cancelPersonEdit()" hidden>Cancel</button>
       </div>
       <div class="panel">
         <h3>Personnel List</h3>
         <table>
-          <thead><tr><th>Full Name</th><th>Position</th></tr></thead>
+          <thead><tr><th>Full Name</th><th>Position</th><th>Action</th></tr></thead>
           <tbody id="personRows"></tbody>
         </table>
       </div>`;
     renderPersonnel();
+    if(editingPersonnelIndex !== null && personnel[editingPersonnelIndex]) {
+      const draft = editingPersonnelDraft || personnel[editingPersonnelIndex];
+      document.getElementById("personFormTitle").textContent = "Edit Personnel";
+      document.getElementById("personName").value = draft.name || "";
+      document.getElementById("personPosition").value = draft.position || "";
+      document.getElementById("personSubmitButton").textContent = "Update Personnel";
+      document.getElementById("personCancelButton").hidden = false;
+    }
   }
 
   else if(page === "Settings") {
@@ -295,21 +315,70 @@ function deleteTask(index) {
   showPage("Tasks");
 }
 
-function addPerson() {
+function savePerson() {
   const name = document.getElementById("personName").value.trim();
   const position = document.getElementById("personPosition").value.trim();
   if(!name) {alert("Please enter a full name.");return;}
-  personnel.push({name,position});
+  if(editingPersonnelIndex === null) {
+    personnel.push({name,position});
+  } else {
+    const person = personnel[editingPersonnelIndex];
+    if(!person) {
+      alert("The selected personnel record is no longer available.");
+      cancelPersonEdit();
+      return;
+    }
+    personnel[editingPersonnelIndex] = {...person,name,position};
+  }
   saveData();
+  editingPersonnelIndex = null;
+  editingPersonnelDraft = null;
   showPage("Personnel");
+  resetPersonForm();
+}
+
+function addPerson() {
+  savePerson();
+}
+
+function editPerson(index) {
+  if(!Number.isInteger(index) || !personnel[index]) {
+    alert("The selected personnel record is no longer available.");
+    return;
+  }
+  editingPersonnelIndex = index;
+  editingPersonnelDraft = {
+    name:personnel[index].name || "",
+    position:personnel[index].position || ""
+  };
+  showPage("Personnel", false);
+}
+
+function cancelPersonEdit() {
+  editingPersonnelIndex = null;
+  editingPersonnelDraft = null;
+  showPage("Personnel");
+  resetPersonForm();
+}
+
+function resetPersonForm() {
+  document.getElementById("personFormTitle").textContent = "Add Personnel";
+  document.getElementById("personName").value = "";
+  document.getElementById("personPosition").value = "";
+  document.getElementById("personSubmitButton").textContent = "Add Personnel";
+  document.getElementById("personCancelButton").hidden = true;
 }
 
 function renderPersonnel() {
   const rows = document.getElementById("personRows");
   if(!rows)return;
-  rows.innerHTML = personnel.length ? personnel.map(p=>`
-    <tr><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.position || "-")}</td></tr>
-  `).join("") : `<tr><td colspan="2">No personnel available.</td></tr>`;
+  rows.innerHTML = personnel.length ? personnel.map((p,i)=>`
+    <tr>
+      <td>${escapeHTML(p.name)}</td>
+      <td>${escapeHTML(p.position || "-")}</td>
+      <td><button class="secondary" onclick="editPerson(${i})" ${editingPersonnelIndex !== null ? "disabled" : ""}>Edit</button></td>
+    </tr>
+  `).join("") : `<tr><td colspan="3">No personnel available.</td></tr>`;
 }
 
 function escapeHTML(value) {
